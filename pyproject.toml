@@ -1,0 +1,42 @@
+[project]
+name = "glpi-assistant"
+version = "0.1.0"
+description = "Asystent pracy dla GLPI: plan dnia, uzupełnianie czasu pracy, estymacja zadań"
+authors = [
+    { name = "Mateusz Pacia" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+glpi-assistant = "glpi_assistant.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

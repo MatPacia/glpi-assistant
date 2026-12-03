@@ -1,0 +1,33 @@
+name: glpi-assistant
+
+services:
+  glpi:
+    image: "glpi/glpi:${GLPI_VERSION}"
+    restart: unless-stopped
+    environment:
+      GLPI_DB_HOST: db
+      GLPI_DB_PORT: 3306
+      GLPI_DB_NAME: ${GLPI_DB_NAME}
+      GLPI_DB_USER: ${GLPI_DB_USER}
+      GLPI_DB_PASSWORD: ${GLPI_DB_PASSWORD}
+    volumes:
+      - glpi_data:/var/glpi
+    depends_on:
+      - db
+    ports:
+      - "${GLPI_PORT}:80"
+
+  db:
+    image: "mariadb:11.4"
+    restart: unless-stopped
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+      MARIADB_DATABASE: ${GLPI_DB_NAME}
+      MARIADB_USER: ${GLPI_DB_USER}
+      MARIADB_PASSWORD: ${GLPI_DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  glpi_data:
+  db_data:
